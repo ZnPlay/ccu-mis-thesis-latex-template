@@ -23,11 +23,14 @@
 \RequirePackage{fix-cm}
 \RequirePackage[leqno]{amsmath}
 \RequirePackage{amssymb,graphicx,xcolor}
-\RequirePackage{titlesec,tocloft,caption,zhnumber,pdfpages,eso-pic}
+\RequirePackage{titlesec,tocloft,caption,zhnumber,pdfpages,eso-pic,tikz}
 \RequirePackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
 \RequirePackage{bookmark}
+% Calibrate a 12 bp body line to the repeated baselines on format.pdf p. 17.
+\newlength{\ccubodyline}
+\setlength{\ccubodyline}{23.4bp}
 \RequirePackage{ccu-bibliography}
-\renewcommand{\normalsize}{\fontsize{12bp}{18bp}\selectfont}
+\renewcommand{\normalsize}{\fontsize{12bp}{\ccubodyline}\selectfont}
 \renewcommand{\small}{\fontsize{10bp}{15bp}\selectfont}
 \AtBeginDocument{\normalsize}
 \setlength{\parindent}{24bp}
@@ -39,17 +42,30 @@
 \newif\ifccufooter
 \ccufootertrue
 \ccuwatermarkfalse
-% Distance is to the footer baseline, following the Word footer setting.
+% The footer in the examples uses PMingLiU. The body fonts stay mandatory.
+\IfFileExists{fonts/mingliu.ttc}{%
+  \newfontfamily\ccufoliofont[FontIndex=1,Path=fonts/]{mingliu.ttc}%
+}{\IfFileExists{/Applications/Microsoft Word.app/Contents/Resources/DFonts/mingliu.ttc}{%
+  \newfontfamily\ccufoliofont[FontIndex=1,Path={/Applications/Microsoft Word.app/Contents/Resources/DFonts/}]{mingliu.ttc}%
+}{%
+  \IfFontExistsTF{PMingLiU}{\newfontfamily\ccufoliofont{PMingLiU}}{%
+    \ClassWarningNoLine{ccu-thesis}{PMingLiU not found. Using Times New Roman for page numbers}%
+    \newcommand{\ccufoliofont}{\normalfont}%
+  }%
+}}
+% Word's footer setting is not a baseline. Match pp. 9 and 10--18 separately.
+\newcommand{\ccufoliobaseline}{11.23mm}
 \AddToShipoutPictureFG{
   \ifccufooter
-    \AtPageLowerLeft{\raisebox{10mm}[0pt][0pt]{%
-      \makebox[\paperwidth]{\fontsize{12bp}{18bp}\selectfont\thepage}}}
+    \AtPageLowerLeft{\raisebox{\ccufoliobaseline}[0pt][0pt]{%
+      \makebox[\paperwidth]{\ccufoliofont\fontsize{9.96bp}{12bp}\selectfont\thepage}}}
   \fi
 }
 \AddToShipoutPictureBG{
   \ifccuwatermark
     \AtPageCenter{\makebox[0pt]{\raisebox{-.5\height}{%
-      \includegraphics[width=\ThesisWatermarkWidth]{\ThesisWatermarkFile}}}}
+      \tikz\node[inner sep=0pt,outer sep=0pt,opacity=\ThesisWatermarkOpacity]
+        {\includegraphics[width=\ThesisWatermarkWidth]{\ThesisWatermarkFile}};}}}
   \fi
 }
 \def\ThesisUniversity{國立中正大學}
@@ -69,15 +85,16 @@
   {\centering\bfseries\fontsize{18bp}{27bp}\selectfont}
   {\ccuchapterlabel、}{0pt}{}
 \newlength{\ccuchapterafter}
-\setlength{\ccuchapterafter}{\dimexpr18bp*\ThesisChapterAfterLines\relax}
-\titlespacing{\chapter}{0pt}{0pt}{\ccuchapterafter}
+\setlength{\ccuchapterafter}{\dimexpr\ccubodyline*\ThesisChapterAfterLines\relax}
+% Remove book's extra top skip so the chapter heading starts at the text block.
+\titlespacing{\chapter}{0pt}{-\topskip}{\ccuchapterafter}
 \assignpagestyle{\chapter}{empty}
 \titleformat{\section}[block]
   {\bfseries\fontsize{14bp}{21bp}\selectfont}{\thesection}{.5em}{}
-\titlespacing{\section}{0pt}{36bp}{18bp}
+\titlespacing{\section}{0pt}{2\ccubodyline}{\ccubodyline}
 \titleformat{\subsection}[block]
   {\bfseries\fontsize{12bp}{18bp}\selectfont}{\thesubsection}{.5em}{}
-\titlespacing{\subsection}{0pt}{36bp}{18bp}
+\titlespacing{\subsection}{0pt}{2\ccubodyline}{\ccubodyline}
 \setcounter{secnumdepth}{2}
 \setcounter{tocdepth}{2}
 \RequirePackage{indentfirst}
@@ -93,7 +110,8 @@
 \renewcommand{\cftchapaftersnum}{}
 \setlength{\cftchapnumwidth}{4.5em}
 \renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
-\setlength{\cftbeforechapskip}{0pt}
+% Consecutive chapter entries on p. 13 are 32.04 bp apart.
+\setlength{\cftbeforechapskip}{\dimexpr32.04bp-\ccubodyline\relax}
 \setlength{\cftsecindent}{1em}
 \setlength{\cftsubsecindent}{2em}
 \setlength{\cftsecnumwidth}{2.5em}
@@ -138,6 +156,7 @@
 \newcommand{\ccueqref}[1]{\mbox{（\ref{#1}）}}
 \newcommand{\ccumakecover}{
   \pagenumbering{roman}
+  \renewcommand{\ccufoliobaseline}{16.43mm}
   \ccuwatermarkfalse
   \thispagestyle{empty}
   \begingroup
@@ -145,20 +164,22 @@
   \vspace*{8mm}
   {\fontsize{36bp}{54bp}\selectfont\bfseries \ThesisUniversity\par}
   {\fontsize{\ThesisCoverOtherSize bp}{36bp}\selectfont
+    \vspace{8.4bp}% Larger gap below the university name on p. 9.
     \ThesisInstitute\par
     \ThesisDocumentName\par
-    \vspace{36bp}
+    \vspace{2\baselineskip}
     \ThesisTitleZh\par
     \ThesisTitleEn\par
     \vfill
     研究生：\ThesisAuthor\quad 撰\par
     指導教授：\ThesisAdvisor\quad \ThesisAdvisorTitle\par
-    \vspace{26mm}
+    \vspace{3\baselineskip}
     中華民國 \ThesisROCYear\ 年 \ThesisMonth\ 月\par
   }
-  \vspace*{8mm}
+  \vspace*{16.2mm}
   \endgroup
   \clearpage
+  \renewcommand{\ccufoliobaseline}{11.23mm}
 }
 \newcommand{\ccuapproval}{
   \ccuwatermarkfalse
@@ -187,21 +208,55 @@
     \chapter*{摘要}\input{frontmatter/abstract-zh.tex}
     \chapter*{Abstract}\input{frontmatter/abstract-en.tex}
   }{\ccuwatermarktrue}
-  \ccucontents
-  \clearpage
+  \begingroup
+    \setlength{\ccuchapterafter}{0pt}% Lists start immediately under their titles.
+    \ccucontents
+    \clearpage
+  \endgroup
   \pagenumbering{arabic}
+}
+% Reserve one level below the appendix group in both the TOC and bookmarks.
+\makeatletter
+\newcommand{\toclevel@ccuappendix}{1}
+\newcommand{\l@ccuappendix}[2]{%
+  \begingroup
+    % An appendix is a chapter, even when drawn with the section style.
+    \advance\c@tocdepth\@ne
+    \setlength{\cftsecindent}{1em}%
+    \l@section{#1}{#2}%
+  \endgroup
+}
+\newcommand{\ccuappendixtoc}{%
+  \setlength{\cftsecindent}{2em}%
+  \setlength{\cftsubsecindent}{3em}%
 }
 \newcommand{\ccuappendices}{
   \appendix
+  % The new parent consumes one level. Keep a negative (hidden) depth hidden.
+  \ifnum\bookmark@depth>\m@ne
+    \bookmarksetup{depth=\number\numexpr\bookmark@depth+1\relax}%
+  \fi
+  \renewcommand{\toclevel@section}{2}
+  \renewcommand{\toclevel@subsection}{3}
+  \renewcommand{\toclevel@subsubsection}{4}
+  \renewcommand{\toclevel@paragraph}{5}
+  \renewcommand{\toclevel@subparagraph}{6}
   \renewcommand{\ccuchapterlabel}{附錄 \Alph{chapter}}
   \renewcommand{\theequation}{\Alph{chapter}-\arabic{equation}}
 }
 \newcommand{\ccuappendix}[1]{
   \clearpage
   \refstepcounter{chapter}
+  % Use the first appendix's counter anchor for the parent, and the heading
+  % anchor for each child. Do not create a separate divider page.
+  \ifnum\value{chapter}=1
+    \addcontentsline{toc}{chapter}{附錄}%
+    \addtocontents{toc}{\protect\ccuappendixtoc}%
+  \fi
   \chapter*{附錄 \Alph{chapter}：#1}
-  \addcontentsline{toc}{chapter}{附錄 \Alph{chapter}：#1}
+  \addcontentsline{toc}{ccuappendix}{附錄 \Alph{chapter}：#1}
 }
+\makeatother
 \newcommand{\ccubackcover}{
   \clearpage
   \ccuwatermarkfalse

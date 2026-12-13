@@ -25,6 +25,7 @@ except ImportError as exc:
 BP_PER_MM = 72 / 25.4
 MARGIN = 20 * BP_PER_MM
 TOL = 0.1
+BODY_LINE = 23.4  # 12 bp text baselines measured on format.pdf p. 17
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -143,12 +144,93 @@ class Verification:
 def check_fonts(report, path):
     fonts = fonts_in_pdf(path)
     prescribed = [font for font in fonts if
-                  "DFKaiShu-SB" in font["name"] or "TimesNewRoman" in font["name"]]
+                  any(family in font["name"] for family in ("DFKaiShu-SB", "TimesNewRoman", "PMingLiU"))]
     report.check("prescribed_fonts_embedded",
                  any("DFKaiShu-SB" in f["name"] for f in prescribed)
                  and any("TimesNewRoman" in f["name"] for f in prescribed)
                  and all(f["embedded"] for f in prescribed),
                  fonts, [1])
+
+
+def check_cover_spacing(report, page, proposal):
+    document = row_with(page, "碩士論文提案書" if proposal else "碩士論文", exact=True)
+    title = row_with(page, "論文格式驗證範例", exact=True)
+    advisor = row_with(page, "指導教授：")
+    date = row_with(page, "中華民國")
+    title_gap = round(document["baseline"] - title["baseline"], 2) if document and title else None
+    date_gap = round(advisor["baseline"] - date["baseline"], 2) if advisor and date else None
+    report.check("cover_two_blank_lines_before_title",
+                 title_gap is not None and close(title_gap, 108), title_gap, [5, 9])
+    report.check("cover_advisor_to_date_sample_spacing",
+                 date_gap is not None and close(date_gap, 144), date_gap, [9])
+
+
+def check_contents(report, path, index, entries, headings, footers):
+    # Check the three consecutive top-level entries shown on p. 13.
+    labels = [re.split(r"\.{2,}", compact(row["text"]), maxsplit=1)[0] for row in entries]
+    gaps = [round(a["baseline"] - b["baseline"], 2) for a, b in zip(entries[:2], entries[1:3])]
+    report.check("toc_top_level_spacing",
+                 labels[:3] == ["目錄", "圖目錄", "表目錄"] and all(close(x, 32.04) for x in gaps),
+                 gaps, [13])
+
+    # Check printed page numbers and actual PDF links, including the shared
+    # first page of the appendix group and its first child.
+    reader = PdfReader(path)
+    destinations = reader.named_destinations
+    links = []
+    for annotation in reader.pages[index].get("/Annots", []):
+        action = annotation.get_object().get("/A", {})
+        if action.get("/S") == "/GoTo":
+            dest = destinations.get(action.get("/D"))
+            links.append(reader.get_destination_page_number(dest) if dest else None)
+    names = ["參考文獻", "附錄", "附錄A：補充推導（佔位資料）", "A.1樣本變異數",
+             "A.1.1樣本標準差", "附錄B：補充資料（佔位資料）", "B.1標準化分數"]
+    levels = [0, 0, 1, 2, 3, 1, 2]
+    # The demonstration has one page for each appendix, including its sections.
+    bib, a, b = (headings.index(name) if name in headings else None
+                 for name in (names[0], names[2], names[5]))
+    targets = [bib, a, a, a, a, b, b]
+    n = len(names)
+    left = [round(row["x0"], 2) for row in entries[-n:]]
+    actual = [compact(row["text"]).split(".")[-1] for row in entries[-n:]]
+    report.check("toc_appendix_group_indent_pages_and_links",
+                 labels[-n:] == names and None not in targets and links[-n:] == targets
+                 and actual == [footers[i] for i in targets]
+                 and all(close(x, MARGIN + 12 * level) for x, level in zip(left, levels)),
+                 {"labels": labels[-n:], "x_bp": left, "printed": actual,
+                  "linked_physical_pages": [i + 1 if i is not None else None for i in links[-n:]]},
+                 [1, 6, 14])
+
+    def walk_outline(items, depth=0):
+        for item in items:
+            if isinstance(item, list):
+                yield from walk_outline(item, depth + 1)
+            else:
+                yield compact(item.title), depth, reader.get_destination_page_number(item)
+
+    outline = list(walk_outline(reader.outline))[-n:]
+    report.check("appendix_bookmark_hierarchy_and_pages",
+                 None not in targets and outline == list(zip(names, levels, targets)),
+                 [{"title": title, "depth": depth, "physical_page": page + 1 if page is not None else None}
+                  for title, depth, page in outline], [6, 14])
+
+
+def check_watermark_tint(report, pages, expected):
+    # Measure the color on the page after compositing the watermark.
+    # The guide's blue is RGB (215, 228, 248). Allow for JPEG and renderer differences.
+    fractions = {}
+    for number, (page, enabled) in enumerate(zip(pages, expected), 1):
+        if not enabled:
+            continue
+        image = page.to_image(resolution=72).original.convert("RGB")
+        colors = image.getcolors(image.width * image.height)
+        light_blue = sum(n for n, (r, g, b) in colors
+                         if abs(r - 215) <= 10 and abs(g - 228) <= 10 and abs(b - 248) <= 14
+                         and b - r >= 15)
+        fractions[number] = round(light_blue / (image.width * image.height), 4)
+    report.check("rendered_pale_blue_watermark",
+                 bool(fractions) and all(0.05 < f < 0.20 for f in fractions.values()),
+                 {"sample_light_blue_page_fraction": fractions}, [3, 10, 17])
 
 
 def verify_thesis(path):
@@ -166,7 +248,7 @@ def verify_thesis(path):
         chinese_count = latin_count = math_latin_count = 0
         math_fonts = set()
         for page_index, page in enumerate(pages, 1):
-            for char in page.chars:
+            for char in content_chars(page):  # Page numbers use a separate font.
                 if re.search(r"[\u3400-\u9fff]", char["text"]):
                     chinese_count += 1
                     if "DFKaiShu-SB" not in char["fontname"]:
@@ -212,6 +294,8 @@ def verify_thesis(path):
                      {"actual": actual_footers, "expected": expected_footers}, [1])
         footer_measurements = []
         footer_ok = True
+        footer_fonts = set()
+        footer_sizes = set()
         for index, page in enumerate(pages[:-1]):
             chars = footer_chars(page)
             if not chars:
@@ -222,8 +306,16 @@ def verify_thesis(path):
             footer_measurements.append({"physical_page": index + 1,
                                         "baseline_from_bottom_mm": round(baseline / BP_PER_MM, 4),
                                         "center_error_bp": round(center - page.width / 2, 4)})
-            footer_ok &= close(baseline, 10 * BP_PER_MM) and close(center, page.width / 2)
-        report.check("footer_baseline_10mm_and_centered", footer_ok, footer_measurements, [2])
+            expected_mm = 16.43 if index == 0 else 11.23
+            footer_ok &= close(baseline, expected_mm * BP_PER_MM) and close(center, page.width / 2)
+            footer_fonts.update(c["fontname"].split("+")[-1] for c in chars)
+            footer_sizes.update(round(c["size"], 3) for c in chars)
+        report.check("sample_footer_baselines_and_centering", footer_ok, footer_measurements, [2, 9, 10])
+        report.check("footer_size", footer_sizes == {9.96}, sorted(footer_sizes), [9, 10])
+        if footer_fonts == {"TimesNewRomanPSMT"}:
+            report.manual("footer_font_fallback", "Times New Roman substituted for PMingLiU", [9, 10])
+        else:
+            report.check("footer_font", footer_fonts == {"PMingLiU"}, sorted(footer_fonts), [9, 10])
         last = pages[-1]
         report.check("blank_back_cover",
                      not (last.chars or last.images or last.lines or last.rects or last.curves),
@@ -285,6 +377,8 @@ def verify_thesis(path):
                       "note": "Valid for the supplied vector placeholder figure; inspect the actual watermark visually."},
                      [3, 7, 9, 10, 17, 18])
 
+        check_watermark_tint(report, pages, expected_watermark)
+
         toc_measurements = []
         toc_ok = True
         for title in ("目錄", "圖目錄", "表目錄"):
@@ -296,6 +390,8 @@ def verify_thesis(path):
             page = pages[indexes[0]]
             listing_rows = rows(content_chars(page))
             entries = listing_rows[1:]
+            if title == "目錄":
+                check_contents(report, path, indexes[0], entries, headings, actual_footers)
             right_edges = [round(row["x1"], 4) for row in entries]
             entry_checks = [bool(re.search(r"[0-9ivxlcdm]+$", compact(row["text"])))
                             and "." in row["text"] and close(row["x1"], page.width - MARGIN)
@@ -307,6 +403,7 @@ def verify_thesis(path):
                                      "entries": [row["text"] for row in entries]})
         report.check("contents_lists_titles_leaders_right_aligned_pages", toc_ok, toc_measurements, [5, 6, 7, 13, 14, 15, 16])
 
+        check_cover_spacing(report, pages[0], proposal)
         cover_rows = rows(content_chars(pages[0]))
         university = row_with(pages[0], "國立中正大學", exact=True)
         report.check("cover_font_sizes_36_and_24",
@@ -344,8 +441,8 @@ def verify_thesis(path):
             deltas = [round(a["baseline"] - b["baseline"], 3)
                       for a, b in zip(paragraph_rows, paragraph_rows[1:])]
             indent = second_paragraph["x0"] - MARGIN
-            report.check("body_baselines_18bp_and_no_extra_paragraph_skip",
-                         bool(deltas) and all(close(delta, 18) for delta in deltas),
+            report.check("body_baselines_23_4bp_and_no_extra_paragraph_skip",
+                         bool(deltas) and all(close(delta, BODY_LINE) for delta in deltas),
                          {"sample_baseline_gaps_bp": deltas}, [2, 3, 17])
             report.check("sample_paragraph_indent_24bp", close(indent, 24),
                          {"second_paragraph_indent_bp": round(indent, 4)},
@@ -394,6 +491,12 @@ def verify_thesis(path):
         report.check("bibliography_chinese_then_english_sample",
                      all(pos >= 0 for pos in positions) and positions == sorted(positions),
                      {"markers": markers, "text_positions": positions}, [6])
+
+        bib_rows = rows(content_chars(pages[bibliography_pages[0]]))[1:] if bibliography_pages else []
+        bib_gaps = [round(a["baseline"] - b["baseline"], 2) for a, b in zip(bib_rows, bib_rows[1:])]
+        report.check("bibliography_body_spacing",
+                     bool(bib_gaps) and all(close(gap, BODY_LINE) for gap in bib_gaps),
+                     bib_gaps, [2, 6, 17])
 
         formula_results = []
         formulas_ok = True

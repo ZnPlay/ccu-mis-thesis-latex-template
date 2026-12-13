@@ -54,7 +54,7 @@ xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directo
 ## 引擎、套件與字型
 
 - 使用 **XeLaTeX**。已驗證 TeX Live 2025 與 Biber 2.21；其他環境需選相容的 biblatex/Biber 版本。
-- 需要 fontspec、xeCJK、geometry、fix-cm、amsmath、amssymb、graphicx、xcolor、titlesec、
+- 需要 fontspec、xeCJK、geometry、fix-cm、amsmath、amssymb、graphicx、xcolor、tikz、titlesec、
   tocloft、caption、zhnumber、pdfpages、eso-pic、hyperref、bookmark、etoolbox、
   indentfirst、biblatex、biblatex-apa。一般完整 TeX Live／MacTeX 可透過套件管理器補齊。
   若使用 BasicTeX，請依缺少的 .sty 名稱以 tlmgr 安裝相應套件。
@@ -65,9 +65,12 @@ xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directo
   也可將自己有權使用的 kaiu.ttf 放進 fonts/，並設定
   \ThesisCJKFontFile 為 fonts/kaiu.ttf。上傳 Overleaf 等環境亦須自行提供合法字型，
   選擇 XeLaTeX 及 Biber；不要將其他楷體改名冒充標楷體。
-- 缺少規定字型會中止編譯，不會默默替換。標楷體沒有獨立粗體／斜體字檔，
+- 缺少正文規定字型會中止編譯。標楷體沒有獨立粗體／斜體字檔，
   本模板明示使用 XeCJK 的 AutoFakeBold=2、AutoFakeSlant=.2，在同一標楷體上加粗或傾斜，
   以實作標題粗體、圖表題與註解斜體。英文粗斜體使用真正 Times New Roman 字檔。
+- 頁碼依第 9–18 頁範例使用 9.96 點新細明體（PMingLiU）。模板依序尋找 `fonts/mingliu.ttc`、
+  macOS 版 Microsoft Word 的 `DFonts/mingliu.ttc` 及系統字型。字型集合採 `FontIndex=1`。
+  若找不到，編譯時會提示並改用同字級的 Times New Roman，僅影響頁碼。
 - 數學符號採可縮放 Computer Modern；規範未指定數學符號字型，這是合理預設，
   不是將數學字型冒充 Times New Roman。正文中的中英文仍使用指定字型。
 
@@ -85,6 +88,7 @@ xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directo
 | ThesisROCYear / ThesisMonth | 民國出版年、月份 |
 | ThesisCohort | 書背畢業級別，未必等於出版年 |
 | ThesisApprovalPDF | 正式已簽章 A4 審定書路徑；留空會放「非校方正式審定書」佔位頁 |
+| ThesisWatermarkOpacity | 校徽不透明度，預設 0.41，數值越小越淡 |
 | ThesisSpineWidth / ThesisSpineFontSize | 裝訂店確認後的書背寬度、字級 |
 
 proposal.tex 會以同一套設定輸出「碩士論文提案書」，並自動省略審定書、誌謝與兩種摘要。
@@ -103,6 +107,10 @@ proposal.tex 會以同一套設定輸出「碩士論文提案書」，並自動�
 新增章使用 \chapter，節使用 \section，小節使用 \subsection，再在 main.tex 引入檔案。
 章名與章數由研究需要決定，來源中的五章名稱只是示例。
 每章及各組成項目另起新頁，沒有強制奇數頁開章；正文、文獻、附錄頁碼連續。
+目錄的「附錄」總項連到第一個附錄，縮排的 A、B 子項分別連到各附錄，無須另加分隔頁。
+在 `\ccuappendix` 後照常使用 `\section`、`\subsection`，目錄與 PDF 書籤會依附錄、節、小節分層。
+預設的 `tocdepth` 為 2。若在主檔的 `\begin{document}` 前設定 `\setcounter{tocdepth}{1}`，
+目錄與書籤均保留 A.1、隱藏 A.1.1。設為 0 時仍會列出附錄 A、B。
 封底是一張無字、無浮水印、無頁碼的空白頁。
 
 圖示範 \caption 在圖後，表示範 \caption 在表前。使用 \label、\ref 自動交叉引用。
@@ -116,23 +124,25 @@ proposal.tex 會以同一套設定輸出「碩士論文提案書」，並自動�
 
 ## 規範差異及合理預設
 
-來源的三處衝突採用以下設定：
+規範中的條文與範例有四處差異，模板採用下列做法。
 
-1. 第 5 頁：依圖 5，校名粗體 36 點，其餘封面 24 點。
-2. 第 1 頁對第 9–10 頁：依正式條文，封面 i，審定書 ii，前置頁連續編排。
-3. 第 3 頁對第 1、17 頁：依版面範例，章後空兩行；節前兩行、節後一行。
+1. 封面依第 5 頁圖 5 分別使用校名粗體 36 點、其餘欄位 24 點。
+2. 前置頁依第 1 頁從封面 i 起算，論文審定書為 ii、誌謝為 iii。第 9–10 頁範例將封面編為 0、誌謝編為 i，送印前請向系所確認起算方式。
+3. 章後依第 1、17 頁範例空兩行，節前空兩行、節後空一行。第 3 頁條文寫章後空一行。
+4. 文件順序依第 1 頁，誌謝在前置頁，參考文獻在附錄前。第 6 頁圖 6 僅供目錄版面參考。
 
-採 A4 是依原檔實體大小；正文 12 點以 PDF/Word 的 bp（1/72 英寸）處理。
-1.5 行高操作性設定為 **18 bp 基線距**，空白行也以 18 bp 計；
-這不宣稱重建 Word 所有字型的自動行高算法。
-頁碼距底 1 cm 以**文字基線**量測；字形可見下緣不是基線。
-兩字段首縮排、章節 18/14/12 點、無字封底、數學符號字型、書背 15 mm 寬
-都是依示例或未指定事項採用的明示預設。
+以下數值依範例量測或由模板預設。1 bp 等於 1/72 英吋。
 
-使用 assets/CCU.jpg 作為校徽浮水印，保留原始淡藍色與白色背景。
-模板直接載入，採頁面置中、155 mm 寬等比例顯示；
-規範沒有另定精確尺寸。封面、審定書及封底不額外加浮水印，
-誌謝起至附錄均有。來源與用途見 [assets/README.md](assets/README.md)。
+- 封面文件類型與中文題目之間空兩行，兩列基線相距 108 bp。指導教授與年月的基線相距 144 bp。
+- 正文、參考文獻與章節空行依第 17 頁的 12 點字、1.5 倍行高範例，基線距為 **23.4 bp**。
+  目錄中「目錄、圖目錄、表目錄」三項的相鄰基線依第 13 頁相距 32.04 bp。
+- 第 2 頁的 1 cm 是 Word 頁尾距底設定。模板按第 9–18 頁的頁碼文字基線定位，
+  封面距底 16.43 mm，其餘有頁碼的頁面距底 11.23 mm。
+- 紙張採 A4，段首縮排兩字，章、節、小節標題分別為 18、14、12 點。封底留白，書背預設寬 15 mm。
+
+校徽取自 `assets/CCU.jpg`，以 155 mm 寬等比例置中，排版時僅將校徽的不透明度設為 0.41。
+論文從誌謝起、提案從目錄起，均至附錄結束。封面、審定書與封底均不加浮水印。
+詳見 [浮水印說明](assets/README.md)。
 
 ## 自行驗證
 
@@ -155,7 +165,7 @@ pdffonts output/pdf/main.pdf
 
 1. 替換所有佔位資料和虛構文獻；核對中英文字、括號、筆畫排序與真實來源。
 2. 取得學校正式審定書，完成簽章後填入 ThesisApprovalPDF。
-   引入時保留表單，模板會疊上連續羅馬頁碼；需確認表單下方 1 cm 的頁碼區無既有文字，
+   引入時保留表單，模板會疊上連續羅馬頁碼。請確認距底約 11.23 mm 處的頁碼未與表單文字重疊，
    並檢查掃描頁數、A4 大小、簽名清晰度。官方表單未提供，本次不能驗證其正式內容。
 3. 將 PDF 以 **實際大小／100%**、**雙面長邊翻頁**列印；封面封底材質及裝訂由系所／裝訂店確認。
    若封底需另製，與裝訂店說明 PDF 最後一頁是空白封底，不要擅自改變前置起算。

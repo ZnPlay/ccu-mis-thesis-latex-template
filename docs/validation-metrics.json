@@ -1,11 +1,11 @@
 {
-  "generated_at_utc": "2026-09-25T07:58:02.549561+00:00",
+  "generated_at_utc": "2026-12-13T09:55:16.744183+00:00",
   "scope": "Measured checks of supplied demonstration PDFs; manual items are not automated passes.",
   "units": "bp = PDF points = 1/72 inch; mm = millimeters",
   "documents": [
     {
       "path": "output/pdf/main.pdf",
-      "sha256": "b7cb7f87afea749f3595a65f12364eecdf364d7853c4cbf74af66ca247c482aa",
+      "sha256": "685a46879259b8b7d4a4199b80862dbf62d5a05c75852aaf22ec77480fbb8cdd",
       "checks": [
         {
           "name": "a4_page_sizes",
@@ -78,63 +78,67 @@
           ],
           "measured": [
             {
-              "name": "AAMKEI+TimesNewRomanPS-BoldMT",
+              "name": "AGWGMF+CMMI12",
               "embedded": true
             },
             {
-              "name": "FYZMHA+TimesNewRomanPSMT",
+              "name": "CPRQTZ+CMR8",
               "embedded": true
             },
             {
-              "name": "GJSYYE+CMMI8",
+              "name": "EBPFOX+TimesNewRomanPS-ItalicMT",
               "embedded": true
             },
             {
-              "name": "GUVLNA+TimesNewRomanPS-ItalicMT",
+              "name": "EMXPXT+DFKaiShu-SB-Estd-BF",
               "embedded": true
             },
             {
-              "name": "GXZFWW+DFKaiShu-SB-Estd-BF",
+              "name": "HLGGPX+CMR12",
               "embedded": true
             },
             {
-              "name": "HMQPHI+DFKaiShu-SB-Estd-BF",
+              "name": "ICBYJG+TimesNewRomanPS-BoldMT",
               "embedded": true
             },
             {
-              "name": "IAFWCM+DFKaiShu-SB-Estd-BF",
+              "name": "KCGDXH+DFKaiShu-SB-Estd-BF",
               "embedded": true
             },
             {
-              "name": "LVKVOQ+CMEX10",
+              "name": "NEPJPG+DFKaiShu-SB-Estd-BF",
               "embedded": true
             },
             {
-              "name": "MVEXAA+CMR8",
+              "name": "QLTVLX+TimesNewRomanPSMT",
               "embedded": true
             },
             {
-              "name": "OTQKZA+CMSY10",
+              "name": "TYMOVV+DFKaiShu-SB-Estd-BF",
               "embedded": true
             },
             {
-              "name": "QSGIUV+CMR12",
+              "name": "UFMGPM+CMEX10",
               "embedded": true
             },
             {
-              "name": "RFVGQN+DFKaiShu-SB-Estd-BF",
+              "name": "UJFYFH+CMSY10",
               "embedded": true
             },
             {
-              "name": "SKVODK+CMMI12",
+              "name": "UPCVLL+DFKaiShu-SB-Estd-BF",
               "embedded": true
             },
             {
-              "name": "UQDSYU+DFKaiShu-SB-Estd-BF",
+              "name": "WBUJEI+CMMI8",
               "embedded": true
             },
             {
-              "name": "XYWLMJ+DFKaiShu-SB-Estd-BF",
+              "name": "XTPYNN+DFKaiShu-SB-Estd-BF",
+              "embedded": true
+            },
+            {
+              "name": "YXKRTF+PMingLiU",
               "embedded": true
             }
           ]
@@ -146,8 +150,8 @@
             1
           ],
           "measured": {
-            "chinese_characters": 1181,
-            "nonmath_latin_characters": 750,
+            "chinese_characters": 1138,
+            "nonmath_latin_characters": 731,
             "excluded_math_latin_characters": 21,
             "excluded_math_fonts": [
               "CMMI12",
@@ -231,77 +235,101 @@
           }
         },
         {
-          "name": "footer_baseline_10mm_and_centered",
+          "name": "sample_footer_baselines_and_centering",
           "status": "pass",
           "format_pdf_pages": [
-            2
+            2,
+            9,
+            10
           ],
           "measured": [
             {
               "physical_page": 1,
-              "baseline_from_bottom_mm": 10.0002,
-              "center_error_bp": -0.001
+              "baseline_from_bottom_mm": 16.4299,
+              "center_error_bp": -0.0012
             },
             {
               "physical_page": 2,
-              "baseline_from_bottom_mm": 10.0002,
-              "center_error_bp": 0.0
+              "baseline_from_bottom_mm": 11.23,
+              "center_error_bp": 0.0006
             },
             {
               "physical_page": 3,
-              "baseline_from_bottom_mm": 10.0002,
-              "center_error_bp": 0.001
+              "baseline_from_bottom_mm": 11.23,
+              "center_error_bp": 0.0013
             },
             {
               "physical_page": 4,
-              "baseline_from_bottom_mm": 10.0002,
-              "center_error_bp": -0.001
+              "baseline_from_bottom_mm": 11.23,
+              "center_error_bp": 0.0004
             },
             {
               "physical_page": 5,
-              "baseline_from_bottom_mm": 10.0002,
-              "center_error_bp": -0.002
+              "baseline_from_bottom_mm": 11.23,
+              "center_error_bp": -0.0004
             },
             {
               "physical_page": 6,
-              "baseline_from_bottom_mm": 10.0002,
-              "center_error_bp": -0.001
+              "baseline_from_bottom_mm": 11.23,
+              "center_error_bp": 0.0004
             },
             {
               "physical_page": 7,
-              "baseline_from_bottom_mm": 10.0002,
-              "center_error_bp": 0.0
+              "baseline_from_bottom_mm": 11.23,
+              "center_error_bp": 0.0022
             },
             {
               "physical_page": 8,
-              "baseline_from_bottom_mm": 10.0002,
-              "center_error_bp": 0.001
+              "baseline_from_bottom_mm": 11.23,
+              "center_error_bp": 0.0029
             },
             {
               "physical_page": 9,
-              "baseline_from_bottom_mm": 10.0002,
-              "center_error_bp": -0.002
+              "baseline_from_bottom_mm": 11.23,
+              "center_error_bp": -0.0004
             },
             {
               "physical_page": 10,
-              "baseline_from_bottom_mm": 10.0002,
-              "center_error_bp": -0.002
+              "baseline_from_bottom_mm": 11.23,
+              "center_error_bp": -0.0004
             },
             {
               "physical_page": 11,
-              "baseline_from_bottom_mm": 10.0002,
-              "center_error_bp": -0.002
+              "baseline_from_bottom_mm": 11.23,
+              "center_error_bp": -0.0004
             },
             {
               "physical_page": 12,
-              "baseline_from_bottom_mm": 10.0002,
-              "center_error_bp": -0.002
+              "baseline_from_bottom_mm": 11.23,
+              "center_error_bp": -0.0004
             },
             {
               "physical_page": 13,
-              "baseline_from_bottom_mm": 10.0002,
-              "center_error_bp": -0.002
+              "baseline_from_bottom_mm": 11.23,
+              "center_error_bp": -0.0004
             }
+          ]
+        },
+        {
+          "name": "footer_size",
+          "status": "pass",
+          "format_pdf_pages": [
+            9,
+            10
+          ],
+          "measured": [
+            9.96
+          ]
+        },
+        {
+          "name": "footer_font",
+          "status": "pass",
+          "format_pdf_pages": [
+            9,
+            10
+          ],
+          "measured": [
+            "PMingLiU"
           ]
         },
         {
@@ -342,91 +370,91 @@
                 "left_mm": 58.4334,
                 "right_mm": 58.4433,
                 "top_mm": 31.4209,
-                "bottom_mm": 26.1712
+                "bottom_mm": 34.3711
               },
               {
                 "physical_page": 2,
                 "left_mm": 20.0,
                 "right_mm": 20.0036,
-                "top_mm": 28.6561,
-                "bottom_mm": 151.1215
+                "top_mm": 24.4387,
+                "bottom_mm": 145.814
               },
               {
                 "physical_page": 3,
                 "left_mm": 20.0,
                 "right_mm": 20.0036,
-                "top_mm": 28.6561,
-                "bottom_mm": 237.0152
+                "top_mm": 24.4387,
+                "bottom_mm": 233.6126
               },
               {
                 "physical_page": 4,
                 "left_mm": 20.0,
                 "right_mm": 20.0036,
-                "top_mm": 28.6561,
-                "bottom_mm": 224.3152
+                "top_mm": 24.4387,
+                "bottom_mm": 217.1026
               },
               {
                 "physical_page": 5,
                 "left_mm": 20.0,
                 "right_mm": 19.9782,
-                "top_mm": 28.7641,
-                "bottom_mm": 217.8932
+                "top_mm": 24.5466,
+                "bottom_mm": 208.7757
               },
               {
                 "physical_page": 6,
                 "left_mm": 20.0,
                 "right_mm": 19.9993,
-                "top_mm": 28.6561,
-                "bottom_mm": 167.0932
+                "top_mm": 24.4387,
+                "bottom_mm": 104.8897
               },
               {
                 "physical_page": 7,
                 "left_mm": 20.0,
                 "right_mm": 20.0043,
-                "top_mm": 28.6561,
-                "bottom_mm": 239.7785
+                "top_mm": 24.4387,
+                "bottom_mm": 254.7909
               },
               {
                 "physical_page": 8,
                 "left_mm": 20.0,
                 "right_mm": 20.0043,
-                "top_mm": 28.6561,
-                "bottom_mm": 239.7785
+                "top_mm": 24.4387,
+                "bottom_mm": 254.7909
               },
               {
                 "physical_page": 9,
                 "left_mm": 19.8315,
-                "right_mm": 20.0036,
-                "top_mm": 28.6561,
-                "bottom_mm": 53.2507
+                "right_mm": 20.0014,
+                "top_mm": 24.4387,
+                "bottom_mm": 44.5922
               },
               {
                 "physical_page": 10,
                 "left_mm": 19.8315,
                 "right_mm": 19.9909,
-                "top_mm": 28.6561,
-                "bottom_mm": 81.1029
+                "top_mm": 24.4387,
+                "bottom_mm": 52.0227
               },
               {
                 "physical_page": 11,
                 "left_mm": 20.0,
                 "right_mm": 19.3233,
-                "top_mm": 28.6561,
-                "bottom_mm": 198.8432
+                "top_mm": 24.4387,
+                "bottom_mm": 184.0107
               },
               {
                 "physical_page": 12,
                 "left_mm": 20.0,
                 "right_mm": 50.3015,
-                "top_mm": 28.6561,
-                "bottom_mm": 211.4116
+                "top_mm": 24.4387,
+                "bottom_mm": 156.9681
               },
               {
                 "physical_page": 13,
                 "left_mm": 20.0,
                 "right_mm": 60.815,
-                "top_mm": 28.6561,
-                "bottom_mm": 229.9148
+                "top_mm": 24.4387,
+                "bottom_mm": 209.8626
               }
             ],
             "intrusions": [
@@ -435,9 +463,9 @@
                 "text": "研",
                 "bbox_bp": [
                   56.2154,
-                  649.341,
+                  673.885,
                   70.6154,
-                  661.341
+                  685.885
                 ],
                 "advance_x_bp": [
                   56.693,
@@ -450,14 +478,14 @@
                 "physical_page": 9,
                 "text": "註",
                 "bbox_bp": [
-                  56.2934,
-                  665.943,
-                  68.2934,
-                  675.943
+                  56.2926,
+                  690.487,
+                  68.2926,
+                  700.487
                 ],
                 "advance_x_bp": [
-                  56.6914,
-                  66.6914
+                  56.6906,
+                  66.6906
                 ],
                 "shear": 0.2,
                 "advance_outside": false
@@ -467,9 +495,9 @@
                 "text": "示",
                 "bbox_bp": [
                   56.2154,
-                  297.112,
+                  328.357,
                   70.6154,
-                  309.112
+                  340.357
                 ],
                 "advance_x_bp": [
                   56.693,
@@ -483,9 +511,9 @@
                 "text": "註",
                 "bbox_bp": [
                   56.295,
-                  373.61,
+                  421.055,
                   68.295,
-                  383.61
+                  431.055
                 ],
                 "advance_x_bp": [
                   56.693,
@@ -499,9 +527,9 @@
                 "text": "虛",
                 "bbox_bp": [
                   526.1054,
-                  158.036,
+                  167.681,
                   540.5054,
-                  170.036
+                  179.681
                 ],
                 "advance_x_bp": [
                   526.583,
@@ -562,6 +590,133 @@
           }
         },
         {
+          "name": "rendered_pale_blue_watermark",
+          "status": "pass",
+          "format_pdf_pages": [
+            3,
+            10,
+            17
+          ],
+          "measured": {
+            "sample_light_blue_page_fraction": {
+              "3": 0.0978,
+              "4": 0.0978,
+              "5": 0.0978,
+              "6": 0.097,
+              "7": 0.0978,
+              "8": 0.0978,
+              "9": 0.0957,
+              "10": 0.0947,
+              "11": 0.0976,
+              "12": 0.0973,
+              "13": 0.0978
+            }
+          }
+        },
+        {
+          "name": "toc_top_level_spacing",
+          "status": "pass",
+          "format_pdf_pages": [
+            13
+          ],
+          "measured": [
+            32.04,
+            32.04
+          ]
+        },
+        {
+          "name": "toc_appendix_group_indent_pages_and_links",
+          "status": "pass",
+          "format_pdf_pages": [
+            1,
+            6,
+            14
+          ],
+          "measured": {
+            "labels": [
+              "參考文獻",
+              "附錄",
+              "附錄A：補充推導（佔位資料）",
+              "A.1樣本變異數",
+              "A.1.1樣本標準差",
+              "附錄B：補充資料（佔位資料）",
+              "B.1標準化分數"
+            ],
+            "x_bp": [
+              56.69,
+              56.69,
+              68.69,
+              80.69,
+              92.69,
+              68.69,
+              80.69
+            ],
+            "printed": [
+              "3",
+              "4",
+              "4",
+              "4",
+              "4",
+              "5",
+              "5"
+            ],
+            "linked_physical_pages": [
+              11,
+              12,
+              12,
+              12,
+              12,
+              13,
+              13
+            ]
+          }
+        },
+        {
+          "name": "appendix_bookmark_hierarchy_and_pages",
+          "status": "pass",
+          "format_pdf_pages": [
+            6,
+            14
+          ],
+          "measured": [
+            {
+              "title": "參考文獻",
+              "depth": 0,
+              "physical_page": 11
+            },
+            {
+              "title": "附錄",
+              "depth": 0,
+              "physical_page": 12
+            },
+            {
+              "title": "附錄A：補充推導（佔位資料）",
+              "depth": 1,
+              "physical_page": 12
+            },
+            {
+              "title": "A.1樣本變異數",
+              "depth": 2,
+              "physical_page": 12
+            },
+            {
+              "title": "A.1.1樣本標準差",
+              "depth": 3,
+              "physical_page": 12
+            },
+            {
+              "title": "附錄B：補充資料（佔位資料）",
+              "depth": 1,
+              "physical_page": 13
+            },
+            {
+              "title": "B.1標準化分數",
+              "depth": 2,
+              "physical_page": 13
+            }
+          ]
+        },
+        {
           "name": "contents_lists_titles_leaders_right_aligned_pages",
           "status": "pass",
           "format_pdf_pages": [
@@ -592,8 +747,12 @@
                 538.576,
                 538.576,
                 538.576,
+                538.577,
                 538.575,
-                538.575
+                538.576,
+                538.576,
+                538.575,
+                538.576
               ],
               "entries": [
                 "目錄................................................vi",
@@ -607,8 +766,12 @@
                 "2.1資料與引文.......................................2",
                 "2.2公式與交叉引用.....................................2",
                 "參考文獻.............................................3",
-                "附錄A：補充推導（佔位資料）................................4",
-                "附錄B：補充資料（佔位資料）................................5"
+                "附錄................................................4",
+                "附錄A：補充推導（佔位資料）...............................4",
+                "A.1樣本變異數......................................4",
+                "A.1.1樣本標準差...................................4",
+                "附錄B：補充資料（佔位資料）...............................5",
+                "B.1標準化分數......................................5"
               ]
             },
             {
@@ -640,6 +803,23 @@
           ]
         },
         {
+          "name": "cover_two_blank_lines_before_title",
+          "status": "pass",
+          "format_pdf_pages": [
+            5,
+            9
+          ],
+          "measured": 108.0
+        },
+        {
+          "name": "cover_advisor_to_date_sample_spacing",
+          "status": "pass",
+          "format_pdf_pages": [
+            9
+          ],
+          "measured": 144.0
+        },
+        {
           "name": "cover_font_sizes_36_and_24",
           "status": "pass",
           "format_pdf_pages": [
@@ -660,77 +840,77 @@
             },
             {
               "text": "資訊管理研究所",
-              "baseline": 687.99,
+              "baseline": 679.59,
               "x0": 213.638,
               "x1": 381.638,
-              "top": 134.679,
-              "bottom": 158.679,
+              "top": 143.079,
+              "bottom": 167.079,
               "sizes": [
                 24.0
               ]
             },
             {
               "text": "碩士論文",
-              "baseline": 651.99,
+              "baseline": 643.59,
               "x0": 249.638,
               "x1": 345.638,
-              "top": 170.679,
-              "bottom": 194.679,
+              "top": 179.079,
+              "bottom": 203.079,
               "sizes": [
                 24.0
               ]
             },
             {
               "text": "論文格式驗證範例",
-              "baseline": 579.99,
+              "baseline": 535.59,
               "x0": 201.638,
               "x1": 393.638,
-              "top": 242.679,
-              "bottom": 266.679,
+              "top": 287.079,
+              "bottom": 311.079,
               "sizes": [
                 24.0
               ]
             },
             {
               "text": "AThesisLayoutExample",
-              "baseline": 543.99,
+              "baseline": 499.59,
               "x0": 172.001,
               "x1": 423.305,
-              "top": 279.087,
-              "bottom": 303.087,
+              "top": 323.487,
+              "bottom": 347.487,
               "sizes": [
                 24.0
               ]
             },
             {
               "text": "研究生：林中正撰",
-              "baseline": 225.07,
+              "baseline": 282.61,
               "x0": 189.638,
               "x1": 405.614,
-              "top": 597.595,
-              "bottom": 621.595,
+              "top": 540.052,
+              "bottom": 564.052,
               "sizes": [
                 24.0
               ]
             },
             {
               "text": "指導教授：林清江博士",
-              "baseline": 189.07,
+              "baseline": 246.61,
               "x0": 165.638,
               "x1": 429.614,
-              "top": 633.595,
-              "bottom": 657.595,
+              "top": 576.052,
+              "bottom": 600.052,
               "sizes": [
                 24.0
               ]
             },
             {
               "text": "中華民國999年06月",
-              "baseline": 79.37,
+              "baseline": 102.61,
               "x0": 183.638,
               "x1": 411.638,
-              "top": 743.296,
-              "bottom": 767.704,
+              "top": 720.052,
+              "bottom": 744.46,
               "sizes": [
                 24.0
               ]
@@ -749,11 +929,11 @@
               "expected_bp": 18,
               "row": {
                 "text": "第一章、緒論",
-                "baseline": 746.24,
+                "baseline": 758.2,
                 "x0": 243.638,
                 "x1": 351.638,
-                "top": 81.23,
-                "bottom": 99.23,
+                "top": 69.275,
+                "bottom": 87.275,
                 "sizes": [
                   18.0
                 ]
@@ -764,11 +944,11 @@
               "expected_bp": 14,
               "row": {
                 "text": "1.1研究背景",
-                "baseline": 686.45,
+                "baseline": 687.6,
                 "x0": 56.693,
                 "x1": 137.193,
-                "top": 144.23,
-                "bottom": 158.468,
+                "top": 143.075,
+                "bottom": 157.313,
                 "sizes": [
                   14.0
                 ]
@@ -779,11 +959,11 @@
               "expected_bp": 12,
               "row": {
                 "text": "1.2.1研究範圍",
-                "baseline": 377.45,
+                "baseline": 344.4,
                 "x0": 56.693,
                 "x1": 134.693,
-                "top": 454.832,
-                "bottom": 467.036,
+                "top": 487.877,
+                "bottom": 500.081,
                 "sizes": [
                   12.0
                 ]
@@ -793,12 +973,12 @@
               "landmark": "第二段示範",
               "expected_bp": 12,
               "row": {
-                "text": "第二段示範段落間不額外加空白行。請填入實際研究問題、研究對象與研究方法；本模",
-                "baseline": 578.45,
+                "text": "第二段示範段落間不額外加空白行。請填入研究問題、研究對象與研究方法。圖1.1及",
+                "baseline": 570.6,
                 "x0": 80.693,
-                "x1": 538.577,
-                "top": 253.832,
-                "bottom": 265.832,
+                "x1": 538.583,
+                "top": 261.677,
+                "bottom": 273.881,
                 "sizes": [
                   12.0
                 ]
@@ -815,13 +995,13 @@
             17
           ],
           "measured": {
-            "chapter_to_section_baselines_bp": 59.79,
-            "section_to_body_baselines_bp": 36.0,
+            "chapter_to_section_baselines_bp": 70.6,
+            "section_to_body_baselines_bp": 46.8,
             "note": "Baseline distances include font/strut metrics. Do not equate them directly to blank-line glue; review with the source class and rendered page."
           }
         },
         {
-          "name": "body_baselines_18bp_and_no_extra_paragraph_skip",
+          "name": "body_baselines_23_4bp_and_no_extra_paragraph_skip",
           "status": "pass",
           "format_pdf_pages": [
             2,
@@ -830,10 +1010,9 @@
           ],
           "measured": {
             "sample_baseline_gaps_bp": [
-              18.0,
-              18.0,
-              18.0,
-              18.0
+              23.4,
+              23.4,
+              23.4
             ]
           }
         },
@@ -854,55 +1033,55 @@
           "measured": [
             {
               "text": "佔位流程圖：資料輸入−→分析−→呈現",
-              "baseline": 257.0,
+              "baseline": 232.46,
               "x0": 188.304,
               "x1": 406.971,
-              "top": 572.891,
-              "bottom": 587.279,
+              "top": 597.435,
+              "bottom": 611.823,
               "sizes": [
                 12.0
               ]
             },
             {
               "text": "圖1.1",
-              "baseline": 200.94,
+              "baseline": 176.39,
               "x0": 56.693,
               "x1": 86.693,
-              "top": 631.341,
-              "bottom": 643.545,
+              "top": 655.885,
+              "bottom": 668.089,
               "sizes": [
                 12.0
               ]
             },
             {
               "text": "研究流程示意圖（佔位資料）",
-              "baseline": 182.94,
+              "baseline": 158.39,
               "x0": 56.215,
               "x1": 214.615,
-              "top": 649.341,
-              "bottom": 661.341,
+              "top": 673.885,
+              "bottom": 685.885,
               "sizes": [
                 12.0
               ]
             },
             {
               "text": "註：方框為可替換的圖形區域，正式論文可改用外部圖檔。",
-              "baseline": 167.94,
+              "baseline": 143.39,
               "x0": 56.293,
               "x1": 318.293,
-              "top": 665.943,
-              "bottom": 675.943,
+              "top": 690.487,
+              "bottom": 700.487,
               "sizes": [
                 10.0
               ]
             },
             {
               "text": "參考文獻：本研究自行繪製（佔位資料）。",
-              "baseline": 152.94,
+              "baseline": 128.39,
               "x0": 56.693,
               "x1": 246.693,
-              "top": 680.943,
-              "bottom": 690.943,
+              "top": 705.487,
+              "bottom": 715.487,
               "sizes": [
                 10.0
               ]
@@ -918,55 +1097,55 @@
           "measured": [
             {
               "text": "表2.1",
-              "baseline": 553.17,
+              "baseline": 521.92,
               "x0": 56.693,
               "x1": 86.693,
-              "top": 279.112,
-              "bottom": 291.316,
+              "top": 310.357,
+              "bottom": 322.561,
               "sizes": [
                 12.0
               ]
             },
             {
               "text": "示意資料彙整(佔位資料)",
-              "baseline": 535.17,
+              "baseline": 503.92,
               "x0": 56.215,
               "x1": 187.685,
-              "top": 297.112,
-              "bottom": 309.316,
+              "top": 328.357,
+              "bottom": 340.561,
               "sizes": [
                 12.0
               ]
             },
             {
               "text": "組別(group)樣本數(n)示意平均數",
-              "baseline": 510.77,
+              "baseline": 475.74,
               "x0": 56.693,
               "x1": 538.583,
-              "top": 321.51,
-              "bottom": 333.714,
+              "top": 356.535,
+              "bottom": 368.739,
               "sizes": [
                 12.0
               ]
             },
             {
               "text": "註：數值僅供版型驗證(非研究結果)。",
-              "baseline": 460.27,
+              "baseline": 412.82,
               "x0": 56.295,
               "x1": 227.455,
-              "top": 373.61,
-              "bottom": 383.78,
+              "top": 421.055,
+              "bottom": 431.225,
               "sizes": [
                 10.0
               ]
             },
             {
               "text": "參考文獻：王範例.(2024).虛構佔位資料：資訊管理研究方法與論文寫作的基本原則.虛構出版社.",
-              "baseline": 445.27,
+              "baseline": 397.82,
               "x0": 56.693,
               "x1": 483.352,
-              "top": 388.61,
-              "bottom": 398.78,
+              "top": 436.055,
+              "bottom": 446.225,
               "sizes": [
                 10.0
               ]
@@ -982,44 +1161,44 @@
           "measured": [
             {
               "text": "註：方框為可替換的圖形區域，正式論文可改用外部圖檔。",
-              "baseline": 167.94,
+              "baseline": 143.39,
               "x0": 56.293,
               "x1": 318.293,
-              "top": 665.943,
-              "bottom": 675.943,
+              "top": 690.487,
+              "bottom": 700.487,
               "sizes": [
                 10.0
               ]
             },
             {
               "text": "參考文獻：本研究自行繪製（佔位資料）。",
-              "baseline": 152.94,
+              "baseline": 128.39,
               "x0": 56.693,
               "x1": 246.693,
-              "top": 680.943,
-              "bottom": 690.943,
+              "top": 705.487,
+              "bottom": 715.487,
               "sizes": [
                 10.0
               ]
             },
             {
               "text": "註：數值僅供版型驗證(非研究結果)。",
-              "baseline": 460.27,
+              "baseline": 412.82,
               "x0": 56.295,
               "x1": 227.455,
-              "top": 373.61,
-              "bottom": 383.78,
+              "top": 421.055,
+              "bottom": 431.225,
               "sizes": [
                 10.0
               ]
             },
             {
               "text": "參考文獻：王範例.(2024).虛構佔位資料：資訊管理研究方法與論文寫作的基本原則.虛構出版社.",
-              "baseline": 445.27,
+              "baseline": 397.82,
               "x0": 56.693,
               "x1": 483.352,
-              "top": 388.61,
-              "bottom": 398.78,
+              "top": 436.055,
+              "bottom": 446.225,
               "sizes": [
                 10.0
               ]
@@ -1069,6 +1248,24 @@
           }
         },
         {
+          "name": "bibliography_body_spacing",
+          "status": "pass",
+          "format_pdf_pages": [
+            2,
+            6,
+            17
+          ],
+          "measured": [
+            23.4,
+            23.4,
+            23.4,
+            23.4,
+            23.4,
+            23.4,
+            23.4
+          ]
+        },
+        {
           "name": "equation_and_appendix_labels_at_left_20mm",
           "status": "pass",
           "format_pdf_pages": [
@@ -1082,14 +1279,14 @@
                 {
                   "physical_page": 10,
                   "x0_bp": 56.693,
-                  "top_bp": 544.5
+                  "top_bp": 621.532
                 }
               ],
               "all_matches": [
                 {
                   "physical_page": 10,
                   "x0_bp": 56.693,
-                  "top_bp": 544.5
+                  "top_bp": 621.532
                 }
               ]
             },
@@ -1099,14 +1296,14 @@
                 {
                   "physical_page": 12,
                   "x0_bp": 56.693,
-                  "top_bp": 178.308
+                  "top_bp": 227.036
                 }
               ],
               "all_matches": [
                 {
                   "physical_page": 12,
                   "x0_bp": 56.693,
-                  "top_bp": 178.308
+                  "top_bp": 227.036
                 }
               ]
             },
@@ -1116,14 +1313,14 @@
                 {
                   "physical_page": 12,
                   "x0_bp": 56.693,
-                  "top_bp": 230.613
+                  "top_bp": 384.941
                 }
               ],
               "all_matches": [
                 {
                   "physical_page": 12,
                   "x0_bp": 56.693,
-                  "top_bp": 230.613
+                  "top_bp": 384.941
                 }
               ]
             },
@@ -1133,14 +1330,14 @@
                 {
                   "physical_page": 13,
                   "x0_bp": 56.693,
-                  "top_bp": 170.195
+                  "top_bp": 227.036
                 }
               ],
               "all_matches": [
                 {
                   "physical_page": 13,
                   "x0_bp": 56.693,
-                  "top_bp": 170.195
+                  "top_bp": 227.036
                 }
               ]
             }
@@ -1178,7 +1375,7 @@
     },
     {
       "path": "output/pdf/proposal.pdf",
-      "sha256": "9ab43752a17461100b0987f952cb6db0cacecf1360a1febe6720dcca051f5195",
+      "sha256": "99ca3cc6ff41ecd4011841b30ceb79a5af185d04313963ef27171b8133a5cb8e",
       "checks": [
         {
           "name": "a4_page_sizes",
@@ -1235,63 +1432,67 @@
           ],
           "measured": [
             {
-              "name": "BIRONT+TimesNewRomanPSMT",
+              "name": "AGWGMF+CMMI12",
               "embedded": true
             },
             {
-              "name": "BRBTYS+CMR8",
+              "name": "CPRQTZ+CMR8",
               "embedded": true
             },
             {
-              "name": "DPWVOH+TimesNewRomanPS-BoldMT",
+              "name": "EBPFOX+TimesNewRomanPS-ItalicMT",
               "embedded": true
             },
             {
-              "name": "HPVFLW+DFKaiShu-SB-Estd-BF",
+              "name": "EMXPXT+DFKaiShu-SB-Estd-BF",
               "embedded": true
             },
             {
-              "name": "KJTHYO+DFKaiShu-SB-Estd-BF",
+              "name": "HLGGPX+CMR12",
               "embedded": true
             },
             {
-              "name": "LHLZOS+CMMI12",
+              "name": "ICBYJG+DFKaiShu-SB-Estd-BF",
               "embedded": true
             },
             {
-              "name": "NBHARV+DFKaiShu-SB-Estd-BF",
+              "name": "KCGDXH+TimesNewRomanPS-BoldMT",
               "embedded": true
             },
             {
-              "name": "OXYVBI+CMSY10",
+              "name": "NEPJPG+DFKaiShu-SB-Estd-BF",
               "embedded": true
             },
             {
-              "name": "PDYWBU+DFKaiShu-SB-Estd-BF",
+              "name": "QLTVLX+TimesNewRomanPSMT",
               "embedded": true
             },
             {
-              "name": "PTCLAI+CMR12",
+              "name": "TYMOVV+DFKaiShu-SB-Estd-BF",
               "embedded": true
             },
             {
-              "name": "SKSXGU+TimesNewRomanPS-ItalicMT",
+              "name": "UFMGPM+CMEX10",
               "embedded": true
             },
             {
-              "name": "SPAVTO+DFKaiShu-SB-Estd-BF",
+              "name": "UJFYFH+CMSY10",
               "embedded": true
             },
             {
-              "name": "WIDUGX+CMMI8",
+              "name": "UPCVLL+DFKaiShu-SB-Estd-BF",
               "embedded": true
             },
             {
-              "name": "XSJEMQ+DFKaiShu-SB-Estd-BF",
+              "name": "WBUJEI+CMMI8",
               "embedded": true
             },
             {
-              "name": "ZUXZPW+CMEX10",
+              "name": "XTPYNN+DFKaiShu-SB-Estd-BF",
+              "embedded": true
+            },
+            {
+              "name": "YXKRTF+PMingLiU",
               "embedded": true
             }
           ]
@@ -1303,8 +1504,8 @@
             1
           ],
           "measured": {
-            "chinese_characters": 917,
-            "nonmath_latin_characters": 391,
+            "chinese_characters": 874,
+            "nonmath_latin_characters": 382,
             "excluded_math_latin_characters": 21,
             "excluded_math_fonts": [
               "CMMI12",
@@ -1376,57 +1577,81 @@
           }
         },
         {
-          "name": "footer_baseline_10mm_and_centered",
+          "name": "sample_footer_baselines_and_centering",
           "status": "pass",
           "format_pdf_pages": [
-            2
+            2,
+            9,
+            10
           ],
           "measured": [
             {
               "physical_page": 1,
-              "baseline_from_bottom_mm": 10.0002,
-              "center_error_bp": -0.001
+              "baseline_from_bottom_mm": 16.4299,
+              "center_error_bp": -0.0012
             },
             {
               "physical_page": 2,
-              "baseline_from_bottom_mm": 10.0002,
-              "center_error_bp": 0.0
+              "baseline_from_bottom_mm": 11.23,
+              "center_error_bp": 0.0006
             },
             {
               "physical_page": 3,
-              "baseline_from_bottom_mm": 10.0002,
-              "center_error_bp": 0.001
+              "baseline_from_bottom_mm": 11.23,
+              "center_error_bp": 0.0013
             },
             {
               "physical_page": 4,
-              "baseline_from_bottom_mm": 10.0002,
-              "center_error_bp": -0.001
+              "baseline_from_bottom_mm": 11.23,
+              "center_error_bp": 0.0004
             },
             {
               "physical_page": 5,
-              "baseline_from_bottom_mm": 10.0002,
-              "center_error_bp": -0.002
+              "baseline_from_bottom_mm": 11.23,
+              "center_error_bp": -0.0004
             },
             {
               "physical_page": 6,
-              "baseline_from_bottom_mm": 10.0002,
-              "center_error_bp": -0.002
+              "baseline_from_bottom_mm": 11.23,
+              "center_error_bp": -0.0004
             },
             {
               "physical_page": 7,
-              "baseline_from_bottom_mm": 10.0002,
-              "center_error_bp": -0.002
+              "baseline_from_bottom_mm": 11.23,
+              "center_error_bp": -0.0004
             },
             {
               "physical_page": 8,
-              "baseline_from_bottom_mm": 10.0002,
-              "center_error_bp": -0.002
+              "baseline_from_bottom_mm": 11.23,
+              "center_error_bp": -0.0004
             },
             {
               "physical_page": 9,
-              "baseline_from_bottom_mm": 10.0002,
-              "center_error_bp": -0.002
+              "baseline_from_bottom_mm": 11.23,
+              "center_error_bp": -0.0004
             }
+          ]
+        },
+        {
+          "name": "footer_size",
+          "status": "pass",
+          "format_pdf_pages": [
+            9,
+            10
+          ],
+          "measured": [
+            9.96
+          ]
+        },
+        {
+          "name": "footer_font",
+          "status": "pass",
+          "format_pdf_pages": [
+            9,
+            10
+          ],
+          "measured": [
+            "PMingLiU"
           ]
         },
         {
@@ -1467,63 +1692,63 @@
                 "left_mm": 58.4334,
                 "right_mm": 58.4433,
                 "top_mm": 31.4209,
-                "bottom_mm": 26.1712
+                "bottom_mm": 34.3711
               },
               {
                 "physical_page": 2,
                 "left_mm": 20.0,
                 "right_mm": 19.9993,
-                "top_mm": 28.6561,
-                "bottom_mm": 167.0932
+                "top_mm": 24.4387,
+                "bottom_mm": 104.8897
               },
               {
                 "physical_page": 3,
                 "left_mm": 20.0,
                 "right_mm": 20.0043,
-                "top_mm": 28.6561,
-                "bottom_mm": 239.7785
+                "top_mm": 24.4387,
+                "bottom_mm": 254.7909
               },
               {
                 "physical_page": 4,
                 "left_mm": 20.0,
                 "right_mm": 20.0043,
-                "top_mm": 28.6561,
-                "bottom_mm": 239.7785
+                "top_mm": 24.4387,
+                "bottom_mm": 254.7909
               },
               {
                 "physical_page": 5,
                 "left_mm": 19.8315,
-                "right_mm": 20.0036,
-                "top_mm": 28.6561,
-                "bottom_mm": 53.2507
+                "right_mm": 20.0014,
+                "top_mm": 24.4387,
+                "bottom_mm": 44.5922
               },
               {
                 "physical_page": 6,
                 "left_mm": 19.8315,
                 "right_mm": 19.9909,
-                "top_mm": 28.6561,
-                "bottom_mm": 81.1029
+                "top_mm": 24.4387,
+                "bottom_mm": 52.0227
               },
               {
                 "physical_page": 7,
                 "left_mm": 20.0,
                 "right_mm": 19.3233,
-                "top_mm": 28.6561,
-                "bottom_mm": 198.8432
+                "top_mm": 24.4387,
+                "bottom_mm": 184.0107
               },
               {
                 "physical_page": 8,
                 "left_mm": 20.0,
                 "right_mm": 50.3015,
-                "top_mm": 28.6561,
-                "bottom_mm": 211.4116
+                "top_mm": 24.4387,
+                "bottom_mm": 156.9681
               },
               {
                 "physical_page": 9,
                 "left_mm": 20.0,
                 "right_mm": 60.815,
-                "top_mm": 28.6561,
-                "bottom_mm": 229.9148
+                "top_mm": 24.4387,
+                "bottom_mm": 209.8626
               }
             ],
             "intrusions": [
@@ -1532,9 +1757,9 @@
                 "text": "研",
                 "bbox_bp": [
                   56.2154,
-                  649.341,
+                  673.885,
                   70.6154,
-                  661.341
+                  685.885
                 ],
                 "advance_x_bp": [
                   56.693,
@@ -1547,14 +1772,14 @@
                 "physical_page": 5,
                 "text": "註",
                 "bbox_bp": [
-                  56.2934,
-                  665.943,
-                  68.2934,
-                  675.943
+                  56.2926,
+                  690.487,
+                  68.2926,
+                  700.487
                 ],
                 "advance_x_bp": [
-                  56.6914,
-                  66.6914
+                  56.6906,
+                  66.6906
                 ],
                 "shear": 0.2,
                 "advance_outside": false
@@ -1564,9 +1789,9 @@
                 "text": "示",
                 "bbox_bp": [
                   56.2154,
-                  297.112,
+                  328.357,
                   70.6154,
-                  309.112
+                  340.357
                 ],
                 "advance_x_bp": [
                   56.693,
@@ -1580,9 +1805,9 @@
                 "text": "註",
                 "bbox_bp": [
                   56.295,
-                  373.61,
+                  421.055,
                   68.295,
-                  383.61
+                  431.055
                 ],
                 "advance_x_bp": [
                   56.693,
@@ -1596,9 +1821,9 @@
                 "text": "虛",
                 "bbox_bp": [
                   526.1054,
-                  158.036,
+                  167.681,
                   540.5054,
-                  170.036
+                  179.681
                 ],
                 "advance_x_bp": [
                   526.583,
@@ -1651,6 +1876,130 @@
           }
         },
         {
+          "name": "rendered_pale_blue_watermark",
+          "status": "pass",
+          "format_pdf_pages": [
+            3,
+            10,
+            17
+          ],
+          "measured": {
+            "sample_light_blue_page_fraction": {
+              "2": 0.097,
+              "3": 0.0978,
+              "4": 0.0978,
+              "5": 0.0957,
+              "6": 0.0947,
+              "7": 0.0976,
+              "8": 0.0973,
+              "9": 0.0978
+            }
+          }
+        },
+        {
+          "name": "toc_top_level_spacing",
+          "status": "pass",
+          "format_pdf_pages": [
+            13
+          ],
+          "measured": [
+            32.04,
+            32.04
+          ]
+        },
+        {
+          "name": "toc_appendix_group_indent_pages_and_links",
+          "status": "pass",
+          "format_pdf_pages": [
+            1,
+            6,
+            14
+          ],
+          "measured": {
+            "labels": [
+              "參考文獻",
+              "附錄",
+              "附錄A：補充推導（佔位資料）",
+              "A.1樣本變異數",
+              "A.1.1樣本標準差",
+              "附錄B：補充資料（佔位資料）",
+              "B.1標準化分數"
+            ],
+            "x_bp": [
+              56.69,
+              56.69,
+              68.69,
+              80.69,
+              92.69,
+              68.69,
+              80.69
+            ],
+            "printed": [
+              "3",
+              "4",
+              "4",
+              "4",
+              "4",
+              "5",
+              "5"
+            ],
+            "linked_physical_pages": [
+              7,
+              8,
+              8,
+              8,
+              8,
+              9,
+              9
+            ]
+          }
+        },
+        {
+          "name": "appendix_bookmark_hierarchy_and_pages",
+          "status": "pass",
+          "format_pdf_pages": [
+            6,
+            14
+          ],
+          "measured": [
+            {
+              "title": "參考文獻",
+              "depth": 0,
+              "physical_page": 7
+            },
+            {
+              "title": "附錄",
+              "depth": 0,
+              "physical_page": 8
+            },
+            {
+              "title": "附錄A：補充推導（佔位資料）",
+              "depth": 1,
+              "physical_page": 8
+            },
+            {
+              "title": "A.1樣本變異數",
+              "depth": 2,
+              "physical_page": 8
+            },
+            {
+              "title": "A.1.1樣本標準差",
+              "depth": 3,
+              "physical_page": 8
+            },
+            {
+              "title": "附錄B：補充資料（佔位資料）",
+              "depth": 1,
+              "physical_page": 9
+            },
+            {
+              "title": "B.1標準化分數",
+              "depth": 2,
+              "physical_page": 9
+            }
+          ]
+        },
+        {
           "name": "contents_lists_titles_leaders_right_aligned_pages",
           "status": "pass",
           "format_pdf_pages": [
@@ -1681,8 +2030,12 @@
                 538.576,
                 538.576,
                 538.576,
+                538.577,
                 538.575,
-                538.575
+                538.576,
+                538.576,
+                538.575,
+                538.576
               ],
               "entries": [
                 "目錄................................................ii",
@@ -1696,8 +2049,12 @@
                 "2.1資料與引文.......................................2",
                 "2.2公式與交叉引用.....................................2",
                 "參考文獻.............................................3",
-                "附錄A：補充推導（佔位資料）................................4",
-                "附錄B：補充資料（佔位資料）................................5"
+                "附錄................................................4",
+                "附錄A：補充推導（佔位資料）...............................4",
+                "A.1樣本變異數......................................4",
+                "A.1.1樣本標準差...................................4",
+                "附錄B：補充資料（佔位資料）...............................5",
+                "B.1標準化分數......................................5"
               ]
             },
             {
@@ -1729,6 +2086,23 @@
           ]
         },
         {
+          "name": "cover_two_blank_lines_before_title",
+          "status": "pass",
+          "format_pdf_pages": [
+            5,
+            9
+          ],
+          "measured": 108.0
+        },
+        {
+          "name": "cover_advisor_to_date_sample_spacing",
+          "status": "pass",
+          "format_pdf_pages": [
+            9
+          ],
+          "measured": 144.0
+        },
+        {
           "name": "cover_font_sizes_36_and_24",
           "status": "pass",
           "format_pdf_pages": [
@@ -1749,77 +2123,77 @@
             },
             {
               "text": "資訊管理研究所",
-              "baseline": 687.99,
+              "baseline": 679.59,
               "x0": 213.638,
               "x1": 381.638,
-              "top": 134.679,
-              "bottom": 158.679,
+              "top": 143.079,
+              "bottom": 167.079,
               "sizes": [
                 24.0
               ]
             },
             {
               "text": "碩士論文提案書",
-              "baseline": 651.99,
+              "baseline": 643.59,
               "x0": 213.638,
               "x1": 381.638,
-              "top": 170.679,
-              "bottom": 194.679,
+              "top": 179.079,
+              "bottom": 203.079,
               "sizes": [
                 24.0
               ]
             },
             {
               "text": "論文格式驗證範例",
-              "baseline": 579.99,
+              "baseline": 535.59,
               "x0": 201.638,
               "x1": 393.638,
-              "top": 242.679,
-              "bottom": 266.679,
+              "top": 287.079,
+              "bottom": 311.079,
               "sizes": [
                 24.0
               ]
             },
             {
               "text": "AThesisLayoutExample",
-              "baseline": 543.99,
+              "baseline": 499.59,
               "x0": 172.001,
               "x1": 423.305,
-              "top": 279.087,
-              "bottom": 303.087,
+              "top": 323.487,
+              "bottom": 347.487,
               "sizes": [
                 24.0
               ]
             },
             {
               "text": "研究生：林中正撰",
-              "baseline": 225.07,
+              "baseline": 282.61,
               "x0": 189.638,
               "x1": 405.614,
-              "top": 597.595,
-              "bottom": 621.595,
+              "top": 540.052,
+              "bottom": 564.052,
               "sizes": [
                 24.0
               ]
             },
             {
               "text": "指導教授：林清江博士",
-              "baseline": 189.07,
+              "baseline": 246.61,
               "x0": 165.638,
               "x1": 429.614,
-              "top": 633.595,
-              "bottom": 657.595,
+              "top": 576.052,
+              "bottom": 600.052,
               "sizes": [
                 24.0
               ]
             },
             {
               "text": "中華民國999年06月",
-              "baseline": 79.37,
+              "baseline": 102.61,
               "x0": 183.638,
               "x1": 411.638,
-              "top": 743.296,
-              "bottom": 767.704,
+              "top": 720.052,
+              "bottom": 744.46,
               "sizes": [
                 24.0
               ]
@@ -1838,11 +2212,11 @@
               "expected_bp": 18,
               "row": {
                 "text": "第一章、緒論",
-                "baseline": 746.24,
+                "baseline": 758.2,
                 "x0": 243.638,
                 "x1": 351.638,
-                "top": 81.23,
-                "bottom": 99.23,
+                "top": 69.275,
+                "bottom": 87.275,
                 "sizes": [
                   18.0
                 ]
@@ -1853,11 +2227,11 @@
               "expected_bp": 14,
               "row": {
                 "text": "1.1研究背景",
-                "baseline": 686.45,
+                "baseline": 687.6,
                 "x0": 56.693,
                 "x1": 137.193,
-                "top": 144.23,
-                "bottom": 158.468,
+                "top": 143.075,
+                "bottom": 157.313,
                 "sizes": [
                   14.0
                 ]
@@ -1868,11 +2242,11 @@
               "expected_bp": 12,
               "row": {
                 "text": "1.2.1研究範圍",
-                "baseline": 377.45,
+                "baseline": 344.4,
                 "x0": 56.693,
                 "x1": 134.693,
-                "top": 454.832,
-                "bottom": 467.036,
+                "top": 487.877,
+                "bottom": 500.081,
                 "sizes": [
                   12.0
                 ]
@@ -1882,12 +2256,12 @@
               "landmark": "第二段示範",
               "expected_bp": 12,
               "row": {
-                "text": "第二段示範段落間不額外加空白行。請填入實際研究問題、研究對象與研究方法；本模",
-                "baseline": 578.45,
+                "text": "第二段示範段落間不額外加空白行。請填入研究問題、研究對象與研究方法。圖1.1及",
+                "baseline": 570.6,
                 "x0": 80.693,
-                "x1": 538.577,
-                "top": 253.832,
-                "bottom": 265.832,
+                "x1": 538.583,
+                "top": 261.677,
+                "bottom": 273.881,
                 "sizes": [
                   12.0
                 ]
@@ -1904,13 +2278,13 @@
             17
           ],
           "measured": {
-            "chapter_to_section_baselines_bp": 59.79,
-            "section_to_body_baselines_bp": 36.0,
+            "chapter_to_section_baselines_bp": 70.6,
+            "section_to_body_baselines_bp": 46.8,
             "note": "Baseline distances include font/strut metrics. Do not equate them directly to blank-line glue; review with the source class and rendered page."
           }
         },
         {
-          "name": "body_baselines_18bp_and_no_extra_paragraph_skip",
+          "name": "body_baselines_23_4bp_and_no_extra_paragraph_skip",
           "status": "pass",
           "format_pdf_pages": [
             2,
@@ -1919,10 +2293,9 @@
           ],
           "measured": {
             "sample_baseline_gaps_bp": [
-              18.0,
-              18.0,
-              18.0,
-              18.0
+              23.4,
+              23.4,
+              23.4
             ]
           }
         },
@@ -1943,55 +2316,55 @@
           "measured": [
             {
               "text": "佔位流程圖：資料輸入−→分析−→呈現",
-              "baseline": 257.0,
+              "baseline": 232.46,
               "x0": 188.304,
               "x1": 406.971,
-              "top": 572.891,
-              "bottom": 587.279,
+              "top": 597.435,
+              "bottom": 611.823,
               "sizes": [
                 12.0
               ]
             },
             {
               "text": "圖1.1",
-              "baseline": 200.94,
+              "baseline": 176.39,
               "x0": 56.693,
               "x1": 86.693,
-              "top": 631.341,
-              "bottom": 643.545,
+              "top": 655.885,
+              "bottom": 668.089,
               "sizes": [
                 12.0
               ]
             },
             {
               "text": "研究流程示意圖（佔位資料）",
-              "baseline": 182.94,
+              "baseline": 158.39,
               "x0": 56.215,
               "x1": 214.615,
-              "top": 649.341,
-              "bottom": 661.341,
+              "top": 673.885,
+              "bottom": 685.885,
               "sizes": [
                 12.0
               ]
             },
             {
               "text": "註：方框為可替換的圖形區域，正式論文可改用外部圖檔。",
-              "baseline": 167.94,
+              "baseline": 143.39,
               "x0": 56.293,
               "x1": 318.293,
-              "top": 665.943,
-              "bottom": 675.943,
+              "top": 690.487,
+              "bottom": 700.487,
               "sizes": [
                 10.0
               ]
             },
             {
               "text": "參考文獻：本研究自行繪製（佔位資料）。",
-              "baseline": 152.94,
+              "baseline": 128.39,
               "x0": 56.693,
               "x1": 246.693,
-              "top": 680.943,
-              "bottom": 690.943,
+              "top": 705.487,
+              "bottom": 715.487,
               "sizes": [
                 10.0
               ]
@@ -2007,55 +2380,55 @@
           "measured": [
             {
               "text": "表2.1",
-              "baseline": 553.17,
+              "baseline": 521.92,
               "x0": 56.693,
               "x1": 86.693,
-              "top": 279.112,
-              "bottom": 291.316,
+              "top": 310.357,
+              "bottom": 322.561,
               "sizes": [
                 12.0
               ]
             },
             {
               "text": "示意資料彙整(佔位資料)",
-              "baseline": 535.17,
+              "baseline": 503.92,
               "x0": 56.215,
               "x1": 187.685,
-              "top": 297.112,
-              "bottom": 309.316,
+              "top": 328.357,
+              "bottom": 340.561,
               "sizes": [
                 12.0
               ]
             },
             {
               "text": "組別(group)樣本數(n)示意平均數",
-              "baseline": 510.77,
+              "baseline": 475.74,
               "x0": 56.693,
               "x1": 538.583,
-              "top": 321.51,
-              "bottom": 333.714,
+              "top": 356.535,
+              "bottom": 368.739,
               "sizes": [
                 12.0
               ]
             },
             {
               "text": "註：數值僅供版型驗證(非研究結果)。",
-              "baseline": 460.27,
+              "baseline": 412.82,
               "x0": 56.295,
               "x1": 227.455,
-              "top": 373.61,
-              "bottom": 383.78,
+              "top": 421.055,
+              "bottom": 431.225,
               "sizes": [
                 10.0
               ]
             },
             {
               "text": "參考文獻：王範例.(2024).虛構佔位資料：資訊管理研究方法與論文寫作的基本原則.虛構出版社.",
-              "baseline": 445.27,
+              "baseline": 397.82,
               "x0": 56.693,
               "x1": 483.352,
-              "top": 388.61,
-              "bottom": 398.78,
+              "top": 436.055,
+              "bottom": 446.225,
               "sizes": [
                 10.0
               ]
@@ -2071,44 +2444,44 @@
           "measured": [
             {
               "text": "註：方框為可替換的圖形區域，正式論文可改用外部圖檔。",
-              "baseline": 167.94,
+              "baseline": 143.39,
               "x0": 56.293,
               "x1": 318.293,
-              "top": 665.943,
-              "bottom": 675.943,
+              "top": 690.487,
+              "bottom": 700.487,
               "sizes": [
                 10.0
               ]
             },
             {
               "text": "參考文獻：本研究自行繪製（佔位資料）。",
-              "baseline": 152.94,
+              "baseline": 128.39,
               "x0": 56.693,
               "x1": 246.693,
-              "top": 680.943,
-              "bottom": 690.943,
+              "top": 705.487,
+              "bottom": 715.487,
               "sizes": [
                 10.0
               ]
             },
             {
               "text": "註：數值僅供版型驗證(非研究結果)。",
-              "baseline": 460.27,
+              "baseline": 412.82,
               "x0": 56.295,
               "x1": 227.455,
-              "top": 373.61,
-              "bottom": 383.78,
+              "top": 421.055,
+              "bottom": 431.225,
               "sizes": [
                 10.0
               ]
             },
             {
               "text": "參考文獻：王範例.(2024).虛構佔位資料：資訊管理研究方法與論文寫作的基本原則.虛構出版社.",
-              "baseline": 445.27,
+              "baseline": 397.82,
               "x0": 56.693,
               "x1": 483.352,
-              "top": 388.61,
-              "bottom": 398.78,
+              "top": 436.055,
+              "bottom": 446.225,
               "sizes": [
                 10.0
               ]
@@ -2158,6 +2531,24 @@
           }
         },
         {
+          "name": "bibliography_body_spacing",
+          "status": "pass",
+          "format_pdf_pages": [
+            2,
+            6,
+            17
+          ],
+          "measured": [
+            23.4,
+            23.4,
+            23.4,
+            23.4,
+            23.4,
+            23.4,
+            23.4
+          ]
+        },
+        {
           "name": "equation_and_appendix_labels_at_left_20mm",
           "status": "pass",
           "format_pdf_pages": [
@@ -2171,14 +2562,14 @@
                 {
                   "physical_page": 6,
                   "x0_bp": 56.693,
-                  "top_bp": 544.5
+                  "top_bp": 621.532
                 }
               ],
               "all_matches": [
                 {
                   "physical_page": 6,
                   "x0_bp": 56.693,
-                  "top_bp": 544.5
+                  "top_bp": 621.532
                 }
               ]
             },
@@ -2188,14 +2579,14 @@
                 {
                   "physical_page": 8,
                   "x0_bp": 56.693,
-                  "top_bp": 178.308
+                  "top_bp": 227.036
                 }
               ],
               "all_matches": [
                 {
                   "physical_page": 8,
                   "x0_bp": 56.693,
-                  "top_bp": 178.308
+                  "top_bp": 227.036
                 }
               ]
             },
@@ -2205,14 +2596,14 @@
                 {
                   "physical_page": 8,
                   "x0_bp": 56.693,
-                  "top_bp": 230.613
+                  "top_bp": 384.941
                 }
               ],
               "all_matches": [
                 {
                   "physical_page": 8,
                   "x0_bp": 56.693,
-                  "top_bp": 230.613
+                  "top_bp": 384.941
                 }
               ]
             },
@@ -2222,14 +2613,14 @@
                 {
                   "physical_page": 9,
                   "x0_bp": 56.693,
-                  "top_bp": 170.195
+                  "top_bp": 227.036
                 }
               ],
               "all_matches": [
                 {
                   "physical_page": 9,
                   "x0_bp": 56.693,
-                  "top_bp": 170.195
+                  "top_bp": 227.036
                 }
               ]
             }
@@ -2267,7 +2658,7 @@
     },
     {
       "path": "output/pdf/spine.pdf",
-      "sha256": "467703369498601fc55a35eefc04a933d3570a99c5fd04cea1eb69ba4228cc16",
+      "sha256": "874a9ba1b304eba14c5ae7fad97b388ef5634ebdd1f8461cfdc641abfaf8fa49",
       "checks": [
         {
           "name": "spine_single_page",
@@ -2299,11 +2690,11 @@
           ],
           "measured": [
             {
-              "name": "KVNRTT+DFKaiShu-SB-Estd-BF",
+              "name": "DLPXEG+DFKaiShu-SB-Estd-BF",
               "embedded": true
             },
             {
-              "name": "PYQHHF+TimesNewRomanPSMT",
+              "name": "LLYTST+TimesNewRomanPSMT",
               "embedded": true
             }
           ]
